@@ -1,0 +1,31 @@
+var xFactor, yFactor, timeFactor;
+
+function customCalculation(angle) {
+
+	var baseRadius = 0.7+ 0.2 * cos(angle * 6* xFactor);
+	var oppAngle = 4 * angle * cos(angle * yFactor);
+	var includeAngle = cos(4 * xFactor);
+	var baseAngle = angle+timeFactor%TWO_PI;
+	var exponentRadius = 0.5+0.2 * cos(angle * 4 * yFactor);
+	var exponentAngle = 4*xFactor + 2 * angle;
+
+	return complexExponent(baseRadius, oppAngle, includeAngle, baseAngle, exponentRadius, exponentAngle);
+}
+
+function complexExponent(baseRad, oppAng, includeAng, baseAng, expRad, expAng) {
+
+	var expReal = expRad * cos(expAng);
+	var expImaginary = expRad * sin(expAng);
+	var oppositeAngle = oppAng * log(oppAng)
+	var includeAngle = includeAng * sin(oppAng);
+	
+	var resultRad = (baseRad ** expReal) * exp(-baseAng * expImaginary) * (baseRad ** oppositeAngle);
+	var resultAng = baseAng * expReal + log(baseRad)*expImaginary + (includeAngle);
+	var resultIncluded = baseRad * includeAng 
+//
+	var resultReal = resultRad * cos(resultAng);
+	var resultImaginary = resultRad * sin(resultAng);
+	var resultOpposite = resultAng * log(resultRad);
+
+	return createVector(resultReal * sin(resultReal), sin(cos(resultOpposite * resultImaginary)));
+}
