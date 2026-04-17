@@ -1,0 +1,48 @@
+
+function drawGrid(){
+	noStroke();
+	fill('#2f377f');
+
+	var gridSize = 0.15 * height / scalar; //roughly the size that a cell should be
+	var gridLog = floor(log(gridSize)/log(10));
+	var gridMag = 10**gridLog;
+	var gridSig = gridSize/gridMag;
+
+	// adjust the size to the nearest unit or 2.5 units of significance
+	if (gridSig > 2.5){ 
+		gridSize = gridMag * 10 * scalar;
+		gridLog += 1;
+	} else {
+		gridSize = gridMag * 2.5 * scalar;
+	}
+	gridLog = max(1,1-gridLog); //adjust log to allow one decimal of significance for display
+
+	var lineWeight = height*0.006;
+	var xMax = ceil((width/2)/gridSize)*gridSize;
+	var yMax = ceil((height/2)/gridSize)*gridSize;
+
+	for (var xValue = -xMax; xValue <= xMax; xValue += gridSize){
+		rect(xValue,0,lineWeight,height);
+		var xText = round(xValue/scalar,gridLog);
+		text(xText,xValue-lineWeight-textWidth(xText),lineWeight*6);
+	}
+
+	for (var yValue = -yMax; yValue <= yMax; yValue += gridSize){
+		rect(0,yValue,width,lineWeight);
+		
+		var yText = round(yValue/scalar,gridLog);
+		if (yText != 0){
+			if (yText == 1){
+				yText = '-i';
+			} else if (yText == -1){
+				yText = 'i';
+			} else {
+				yText = str(-yText) + 'i';
+			}
+			
+			text(yText,-lineWeight-textWidth(yText),yValue+lineWeight*6);
+		}
+	}
+
+}
+
