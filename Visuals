@@ -1,0 +1,68 @@
+var resolution = 5040;
+
+function draw() {
+
+	
+	background('#120a5c');
+	translate(origin.x,origin.y);
+	drawGrid();
+
+	scale(scalar, scalar);
+	strokeWeight(8/scalar);
+	
+	timeFactor += 0.01;
+	xFactor = mouseX / width;
+	yFactor = 1 - mouseY / height; // use '1 -' so that top = 1 and bottom = 0
+
+	var lastPoint = customCalculation(-2*PI);
+	
+	for (var angle = -2 * PI; angle <= 2 * PI; angle += 4 * PI / resolution) {
+		stroke(colorFromAngle(angle));
+
+		var point = customCalculation(angle);
+		line(lastPoint.x, lastPoint.y, point.x, point.y);
+		lastPoint = point;
+	}
+}
+
+function setup() {
+	
+	createCanvas(window.innerWidth, window.innerHeight);
+	rectMode(CENTER);
+	textStyle(BOLD);
+	textSize(height*0.036);
+	
+	scalar = height*0.2;
+	origin = createVector(width/2,height/2);
+	timeFactor = 0;
+	
+	wh1te = color('#badbf3');
+	p1nk = color('#e185dc');
+	b1ue = color('#23d3e7');
+}
+
+var wh1te, p1nk, b1ue;
+
+function colorFromAngle(angle){
+	var angleMod = (40+angle*2/PI)%4; // map from [0,2PI) mod 2PI to [0,4), adding 40 because javascript sucks with negative modulus
+	
+	if (angleMod < 1){
+		return lerpColor(wh1te,b1ue,angleMod%1);
+	} else if (angleMod < 2){
+		return lerpColor(b1ue,wh1te,angleMod%1);
+	} else if (angleMod < 3){
+		return lerpColor(wh1te,p1nk,angleMod%1);
+	} else {
+		return lerpColor(p1nk,wh1te,angleMod%1);
+	}
+}
+
+
+var origin; // set to (0,0) in setup
+var scalar = 1; 
+
+function mouseWheel(event){
+	var scalarLog = log(scalar);
+	scalarLog -= event.delta/512; // make this positive to invert scroll
+	scalar = exp(scalarLog);
+}
